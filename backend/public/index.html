@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <aside class="hero-panel">
+            <p class="eyebrow">Assignment UI</p>
+            <h1>Task control panel for users and admins</h1>
+            <p class="hero-copy">
+                Users can create, update, and delete their own tasks. Admins can review every user's task
+                and manage them from one place.
+            </p>
+            <div class="hero-points">
+                <div class="point-card">
+                    <span>User</span>
+                    <p>See only your tasks and manage them quickly.</p>
+                </div>
+                <div class="point-card">
+                    <span>Admin</span>
+                    <p>View all users' tasks, then edit or delete any task.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-panel">
+            <section id="authSection" class="card auth-card">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Authentication</p>
+                        <h2>Login or register</h2>
+                    </div>
+                    <div class="tab-switch">
+                        <button id="showLoginBtn" class="tab-btn active" type="button">Login</button>
+                        <button id="showRegisterBtn" class="tab-btn" type="button">Register</button>
+                    </div>
+                </div>
+
+                <form id="loginForm" class="form-grid">
+                    <label>
+                        <span>Email</span>
+                        <input type="email" id="loginEmail" placeholder="Enter email" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    </label>
+                    <button class="primary-btn" type="submit">Login</button>
+                </form>
+
+                <form id="registerForm" class="form-grid hidden">
+                    <label>
+                        <span>Name</span>
+                        <input type="text" id="registerName" placeholder="Enter name" required>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" id="registerEmail" placeholder="Enter email" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="registerPassword" placeholder="Enter password" required>
+                    </label>
+                    <button class="primary-btn" type="submit">Register</button>
+                </form>
+            </section>
+
+            <section id="dashboardSection" class="hidden">
+                <div class="card dashboard-top">
+                    <div>
+                        <p class="eyebrow">Dashboard</p>
+                        <h2 id="welcomeText">Welcome</h2>
+                        <p id="roleText" class="muted-text"></p>
+                    </div>
+                    <button id="logoutBtn" class="ghost-btn" type="button">Logout</button>
+                </div>
+
+                <section id="taskFormCard" class="card">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Task Editor</p>
+                            <h3 id="taskFormHeading">Create task</h3>
+                        </div>
+                        <button id="cancelEditBtn" class="ghost-btn hidden" type="button">Cancel edit</button>
+                    </div>
+
+                    <form id="taskForm" class="form-grid">
+                        <label>
+                            <span>Title</span>
+                            <input type="text" id="taskTitle" placeholder="Task title" required>
+                        </label>
+                        <label>
+                            <span>Description</span>
+                            <textarea id="taskDescription" placeholder="Task description"></textarea>
+                        </label>
+                        <button id="taskSubmitBtn" class="primary-btn" type="submit">Save task</button>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Tasks</p>
+                            <h3 id="taskListTitle">Your tasks</h3>
+                        </div>
+                        <button id="refreshBtn" class="ghost-btn" type="button">Refresh</button>
+                    </div>
+
+                    <p id="statusMessage" class="status-message"></p>
+                    <div id="taskStats" class="stats-row"></div>
+                    <div id="taskList" class="task-grid"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
